@@ -44,11 +44,11 @@ kernels still build unpatched.
 
 ## Before upgrading to a new kernel (workflow for the next break)
 ```sh
-scripts/test-build.sh                  # downloads new linux-headers, builds in a temp dir, installs nothing
+scripts/test-build.sh                  # downloads new linux-headers (needs pacman-contrib), builds in a temp dir, installs nothing
 ```
 If it fails, read the first compiler errors, add a new `patches/linux-X.Y-compat.patch`
 (generate with `diff -ruN a b`), add a `PATCH[n]`/`PATCH_MATCH[n]` pair to
-`docs/dkms.conf.snippet`, re-run `test-build.sh`, then upgrade.
+`docs/dkms.conf.snippet`, re-run `test-build.sh`, then `install.sh`, then upgrade.
 
 Gotchas learned the hard way:
 * Installing `linux-headers` alone triggers the DKMS remove hook for the running kernel's
@@ -60,5 +60,5 @@ Gotchas learned the hard way:
 * Rollback: old kernels stay in `/var/cache/pacman/pkg`; reinstall with `pacman -U` from a live USB.
 
 ## Layout
-`patches/` patch files, `scripts/` helpers, `docs/` dkms.conf snippet.
+`patches/` patch files, `scripts/` helpers, `docs/` dkms.conf snippet. Changes are listed in `CHANGELOG.md`.
 Driver source is NVIDIA's, under its own license; only the diffs are included here.
