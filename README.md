@@ -17,7 +17,7 @@ Workaround before this repo: `IgnorePkg = ... linux linux-headers` in `/etc/pacm
 
 | Patch | Kernels | Fixes |
 |---|---|---|
-| `linux-7.2-compat.patch` | >= 7.2 (verified 7.2.14, 7.3.9 compile) | see below |
+| `linux-7.2-compat.patch` | >= 7.2 (7.3.9 runs; 7.2.14 compiles) | see below |
 
 ### linux-7.2-compat.patch
 1. **`strncpy` removed from the kernel** (`uvm_pmm_gpu.c`, `nvidia-modeset-linux.c`):
@@ -31,8 +31,8 @@ Workaround before this repo: `IgnorePkg = ... linux linux-headers` in `/etc/pacm
    per-object-state callback signature (errors in `nvidia-drm-crtc.c`). The two probes
    now use `struct drm_atomic_commit`.
 
-Caveat: this only proves the module **compiles**. Runtime behaviour on the new kernel
-(esp. nvidia-drm / KMS / Wayland) must be checked after booting.
+Status: boots and runs on **7.3.9** with a GTX 1050 Ti (driver 580.142, `nvidia-drm modeset=1`).
+7.2.14 is compile-tested only, and suspend/resume has not been tested.
 
 ## Usage
 ```sh
